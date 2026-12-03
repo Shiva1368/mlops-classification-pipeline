@@ -129,13 +129,7 @@ Open the interactive API documentation at [http://127.0.0.1:8000/docs](http://12
 
 The prediction request contains a `features` array with exactly 30 numeric values, in the order listed by `GET /model-info`. Non-finite values and requests with extra fields are rejected.
 
-Example request shape:
-
-```json
-{
-  "features": [/* 30 numeric values in model feature order */]
-}
-```
+For the request schema and an interactive example, open the Swagger UI at `/docs`; it lists all 30 named features in the required order.
 
 The API returns the predicted class, its label, and class probabilities. Use the Swagger UI at `/docs` to submit a request interactively.
 
