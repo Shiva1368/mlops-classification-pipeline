@@ -44,5 +44,8 @@ def test_prediction_rejects_wrong_feature_count(tmp_path):
 def test_prediction_rejects_non_finite_features(tmp_path):
     train(tmp_path)
     client = TestClient(create_app(tmp_path))
-    response = client.post("/predict", json={"features": [float("nan")] * 30})
+    payload = '{"features": [' + ",".join(["NaN"] * 30) + "]}"
+    response = client.post(
+        "/predict", content=payload, headers={"content-type": "application/json"}
+    )
     assert response.status_code == 422
